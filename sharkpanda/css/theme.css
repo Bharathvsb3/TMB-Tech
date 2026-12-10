@@ -68,3 +68,8 @@
 .brand img { background: #fff; }
 .sec-dark .eyebrow, .foot h4 { color: #9fb0ff; }
 .step::before { color: var(--a); }
+
+.app-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 24px 16px; margin-top: 28px; }
+.app-gallery figure { min-width: 0; margin: 0; }
+.app-gallery .frame-phone { width: 100%; max-width: 230px; margin-inline: auto; }
+.app-gallery figcaption { text-align: center; margin-top: 8px; font-weight: 600; }
