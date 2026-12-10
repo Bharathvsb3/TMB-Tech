@@ -1,54 +1,62 @@
 {
   "home": {
-    "hash": "58485a6cc2e1",
-    "date": "2026-11-04"
+    "hash": "c9b33d9c8082",
+    "date": "2026-12-10"
   },
   "founder": {
-    "hash": "dbd079be31b3",
-    "date": "2026-11-04"
+    "hash": "60529b92c3aa",
+    "date": "2026-12-10"
+  },
+  "ads": {
+    "hash": "86ed974dc094",
+    "date": "2026-12-10"
+  },
+  "privacy": {
+    "hash": "6c55f4f3f8ba",
+    "date": "2026-12-10"
   },
   "ledgo-erp": {
-    "hash": "55b13080700e",
-    "date": "2026-11-04"
+    "hash": "6f8214b56792",
+    "date": "2026-12-10"
   },
   "ledgo-erp-privacy": {
-    "hash": "5c27584b7dd4",
-    "date": "2026-11-04"
+    "hash": "697af93dbecc",
+    "date": "2026-12-10"
   },
   "gasone": {
-    "hash": "7f1cc3e58107",
-    "date": "2026-11-04"
+    "hash": "6eb5c39cc92a",
+    "date": "2026-12-10"
   },
   "gasone-guide": {
-    "hash": "4f0c44f57eaa",
-    "date": "2026-11-04"
+    "hash": "8555bd2c12f4",
+    "date": "2026-12-10"
   },
   "gasone-privacy": {
-    "hash": "50a25ef443ae",
-    "date": "2026-11-04"
+    "hash": "2091b2dd6a3a",
+    "date": "2026-12-10"
   },
   "jb-one": {
-    "hash": "54781fa92aaa",
-    "date": "2026-11-04"
+    "hash": "468061bec435",
+    "date": "2026-12-10"
   },
   "jb-one-privacy": {
-    "hash": "ccd924edeb74",
-    "date": "2026-11-04"
+    "hash": "43e96e51b3da",
+    "date": "2026-12-10"
   },
   "bikeshop": {
-    "hash": "ed8cade7032a",
-    "date": "2026-11-04"
+    "hash": "e3f84c6cc1de",
+    "date": "2026-12-10"
   },
   "jb-catalogue": {
-    "hash": "f089e529169a",
-    "date": "2026-11-04"
+    "hash": "dfdaa45409b7",
+    "date": "2026-12-10"
   },
   "public-shop": {
-    "hash": "578dc1e71cf7",
-    "date": "2026-11-04"
+    "hash": "f870642effb9",
+    "date": "2026-12-10"
   },
   "tmb-brows": {
-    "hash": "add994c57d01",
-    "date": "2026-11-04"
+    "hash": "c5a3ad152ea2",
+    "date": "2026-12-10"
   }
 }

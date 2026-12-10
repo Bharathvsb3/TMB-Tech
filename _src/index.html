@@ -68,13 +68,13 @@
     <div class="container hero-inner">
       <div class="hero-content">
         <p class="eyebrow">Software &amp; Technology Solutions</p>
-        <h1>TMB Tech: Building Digital Solutions for Modern Businesses</h1>
-        <p class="hero-text">{{company.name}} builds practical software solutions for businesses, combining modern applications, powerful backend systems and reliable data management. Any requirement, we build it to fit &mdash; and an existing product can be customized for your business too.</p>
+        <h1>Software built around your business</h1>
+        <p class="hero-text">{{company.name}} builds web and mobile apps, ERP systems, and custom software. Start with an existing product or build a solution around the way your team works.</p>
         <div class="hero-actions">
           <a href="#products" class="btn btn-primary">Explore Products</a>
           <a href="#projects" class="btn btn-secondary">View Projects</a>
         </div>
-        <p class="ai-note"><span class="ai-note-dot" aria-hidden="true"></span><span><strong>We build AI projects too.</strong> Tell us your idea and we will build it.</span></p>
+        <p class="ai-note"><span class="ai-note-dot" aria-hidden="true"></span><span><strong>We build AI projects too.</strong> Ask us about AI for your workflow.</span></p>
       </div>
 
       <div class="hero-visual" aria-hidden="true">
@@ -109,7 +109,7 @@
             <div class="app-row">
               <img src="assets/products/jbone.png" alt="" width="44" height="44">
               <div class="app-row-text">
-                <strong>JB One</strong>
+                <strong>TagBill</strong>
                 <span>Jewellery tags &amp; estimates</span>
               </div>
               <span class="app-pill pill-green" data-tmb-if="products.jb-one.trial.available">{{trial.short}}</span>
@@ -269,17 +269,17 @@
 
         <article class="product-card reveal" data-tilt>
           <div class="product-logo">
-            <img src="assets/products/jbone.png" alt="JB One logo" loading="lazy" width="64" height="64">
+            <img src="assets/products/jbone.png" alt="TagBill logo" loading="lazy" width="64" height="64">
           </div>
-          <h3>JB One</h3>
+          <h3>TagBill</h3>
           <p class="tagline">{{products.jb-one.tagline}}</p>
           <span class="trial-badge" data-tmb-if="products.jb-one.trial.available">{{trial.badge}}</span>
-          <p class="card-desc">JB One is the mobile app for a jewellery counter: design and bulk-print gold and silver tags on a thermal printer, and prepare customer estimates on the day's live rate.</p>
+          <p class="card-desc">TagBill is the mobile app for a jewellery counter: design and bulk-print gold and silver tags on a thermal printer, and prepare customer estimates on the day's live rate.</p>
           <ul class="tech-tags">
             <li>Flutter</li><li>Blazor</li><li>ASP.NET Core</li><li>SQLite</li>
           </ul>
           <div class="card-foot">
-          <a href="{{products.jb-one.url}}" class="btn btn-outline">Visit JB One site &rarr;</a>
+          <a href="{{products.jb-one.url}}" class="btn btn-outline">Visit TagBill site &rarr;</a>
           <div class="card-extra">
             <a href="#contact" class="btn btn-primary btn-sm" data-trial-request="jb-one" data-tmb-if="products.jb-one.trial.available">{{trial.cta}}</a>
             <a class="play-badge" data-tmb-if="products.jb-one.playStore.url" href="{{products.jb-one.playStore.url}}" target="_blank" rel="noopener noreferrer" aria-label="{{stores.googlePlay.badgeAlt}}: {{products.jb-one.name}}"><img src="assets/badges/google-play.png" alt="{{stores.googlePlay.badgeAlt}}" width="140" height="54" loading="lazy"></a><span class="play-soon" data-tmb-if="products.jb-one.playStore.showSoon">{{products.jb-one.playStore.soonLabel}}</span>
@@ -293,7 +293,7 @@
           </div>
           <h3>JB Catalogue</h3>
           <p class="tagline">{{products.jb-catalogue.tagline}}</p>
-          <p class="card-desc">JB Catalogue is the web side of JB One: an online catalogue a jewellery shop publishes on its own address, with a wishlist, WhatsApp enquiries and an admin back office for shop staff.</p>
+          <p class="card-desc">JB Catalogue is the web side of TagBill: an online catalogue a jewellery shop publishes on its own address, with a wishlist, WhatsApp enquiries and an admin back office for shop staff.</p>
           <ul class="tech-tags">
             <li>Blazor</li><li>ASP.NET Core</li><li>SQLite</li><li>REST API</li>
           </ul>
@@ -603,7 +603,7 @@
         <h2>About {{company.name}}</h2>
       </div>
       <p class="about-lead">{{company.name}} focuses on building practical software solutions that help businesses simplify operations, manage information efficiently and move their workflows into reliable digital systems.</p>
-      <p class="about-more">Each product is built end to end &mdash; mobile app, web app, backend API and database &mdash; and set up, hosted and supported directly by {{company.name}}, not handed off to a template or a third party. The portfolio spans business management (<a href="{{products.ledgo-erp.url}}">LedGo ERP</a>, <a href="{{products.gasone.url}}">GasOne</a>), jewellery retail (<a href="{{products.jb-one.url}}">JB One</a>, <a href="{{products.jb-catalogue.url}}">JB Catalogue</a>), online ordering for shops (<a href="{{products.public-shop.url}}">Customer Order Entry</a>, built for shops like TMB Agro Industries), a two-wheeler service system (<a href="{{products.bikeshop.url}}">BikeShop Manager</a>) and a private Android browser (<a href="{{products.tmb-brows.url}}">SharkPanda</a>).</p>
+      <p class="about-more">Each product is built end to end &mdash; mobile app, web app, backend API and database &mdash; and set up, hosted and supported directly by {{company.name}}, not handed off to a template or a third party. The portfolio spans business management (<a href="{{products.ledgo-erp.url}}">LedGo ERP</a>, <a href="{{products.gasone.url}}">GasOne</a>), jewellery retail (<a href="{{products.jb-one.url}}">TagBill</a>, <a href="{{products.jb-catalogue.url}}">JB Catalogue</a>), online ordering for shops (<a href="{{products.public-shop.url}}">Customer Order Entry</a>, built for shops like TMB Agro Industries), a two-wheeler service system (<a href="{{products.bikeshop.url}}">BikeShop Manager</a>) and a private Android browser (<a href="{{products.tmb-brows.url}}">SharkPanda</a>).</p>
 
       <ul class="capability-grid">
         <li>Business Applications</li>

@@ -71,6 +71,7 @@
     navBackdrop.classList.add("visible");
     navToggle.setAttribute("aria-expanded", "true");
     lockScroll();
+    mainNav.querySelector("a").focus();
   }
 
   function closeNav() {
@@ -87,10 +88,14 @@
       if (isOpen) { closeNav(); } else { openNav(); }
     });
 
-    navBackdrop.addEventListener("click", closeNav);
+    navBackdrop.addEventListener("click", function () {
+      closeNav();
+      navToggle.focus();
+    });
+    window.matchMedia("(max-width: 1040px)").addEventListener("change", closeNav);
 
-    navLinks.forEach(function (link) {
-      link.addEventListener("click", closeNav);
+    mainNav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) closeNav();
     });
 
     document.addEventListener("keydown", function (e) {
@@ -108,14 +113,16 @@
    * ------------------------------------------------------------------- */
   document.addEventListener("click", function (e) {
     var link = e.target.closest('a[href^="#"]');
-    if (!link) return;
-    var id = link.getAttribute("href").slice(1);
+    if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var id = link.hash.slice(1);
     if (!id) return;
     var target = document.getElementById(id);
     if (!target) return;
     e.preventDefault();
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
     target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-    history.pushState(null, "", "#" + id);
+    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
   });
 
   /* ---------------------------------------------------------------------
@@ -169,31 +176,23 @@
    * ------------------------------------------------------------------- */
   var revealEls = document.querySelectorAll(".reveal");
 
-  var revealGroups = new Map();
-  revealEls.forEach(function (el) {
-    var parent = el.parentElement;
-    var index = revealGroups.has(parent) ? revealGroups.get(parent) : 0;
-    if (index > 0) {
-      el.style.transitionDelay = Math.min(index * 70, 280) + "ms";
-    }
-    revealGroups.set(parent, index + 1);
-  });
+  if (!reduceMotion && "IntersectionObserver" in window && revealEls.length) {
+    var revealGroups = new Map();
+    var revealObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("in-view");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0 });
 
-  if ("IntersectionObserver" in window && revealEls.length) {
-    var revealObserver = new IntersectionObserver(
-      function (entries, observer) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    revealEls.forEach(function (el) { revealObserver.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("in-view"); });
+    revealEls.forEach(function (el) {
+      var index = revealGroups.get(el.parentElement) || 0;
+      el.style.setProperty("--reveal-delay", Math.min(index * 45, 160) + "ms");
+      revealGroups.set(el.parentElement, index + 1);
+      revealObserver.observe(el);
+    });
+    document.documentElement.classList.add("has-scroll-reveal");
   }
 
   /* ---------------------------------------------------------------------
@@ -237,8 +236,10 @@
   var gyroX = 0, gyroY = 0;
 
   function applyParallax() {
-    if (!parallaxEls.length) return;
+    ticking = false;
+    if (!parallaxEls.length || document.documentElement.classList.contains("lite")) return;
     var scrollY = window.scrollY;
+    if (heroSection && scrollY > heroSection.offsetTop + heroSection.offsetHeight) return;
 
     var isMobile = window.innerWidth < 768;
 
@@ -283,7 +284,7 @@
   if (parallaxEls.length && !reduceMotion) {
     window.addEventListener("scroll", requestParallax, { passive: true });
 
-    if (heroSection) {
+    if (heroSection && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
       heroSection.addEventListener("pointermove", function (e) {
         var rect = heroSection.getBoundingClientRect();
         pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
@@ -418,7 +419,7 @@
     window.addEventListener("scroll", function () { lastScrollAt = performance.now(); }, { passive: true });
 
     function sphereLoop(now) {
-      if (!sVisible || document.hidden) { sRunning = false; return; }
+      if (!sVisible || document.hidden || document.documentElement.classList.contains("lite")) { sRunning = false; return; }
       var isMobile = window.innerWidth < 768;
       var scrolling = now - lastScrollAt < 180;
       var frameGap = isMobile ? 32 : 0;
@@ -519,18 +520,6 @@
     }, { threshold: 0.6 });
 
     statNums.forEach(function (el) { countObserver.observe(el); });
-  }
-
-  /* ---------------------------------------------------------------------
-   * Hero product panel slide-in (on load)
-   * ------------------------------------------------------------------- */
-  var heroGraphic = document.getElementById("hero-graphic");
-  if (heroGraphic) {
-    window.requestAnimationFrame(function () {
-      window.requestAnimationFrame(function () {
-        heroGraphic.classList.add("panel-in");
-      });
-    });
   }
 
   /* ---------------------------------------------------------------------

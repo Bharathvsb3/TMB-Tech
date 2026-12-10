@@ -155,14 +155,14 @@
     },
 
     "jb-one": {
-      "name": "JB One",
+      "name": "TagBill",
       "path": "jb-one/",
       "url": "",
       "legacyPath": "products/jb-one/",
-      "tagline": "Jewellery Business One",
-      "alternateName": "JB One - Jewellery Business One",
-      "shortDescription": "JB One is a jewellery business application, available as both a mobile app and a web app with an online catalogue, designed to simplify jewellery-related business operations and management workflows.",
-      "description": "JB One is a jewellery business application, available as a mobile app and a web app with an online catalogue: jewellery tag designer and bulk printer, gold and silver customer estimates on the live rate, and a per-shop online catalogue with an admin back office.",
+      "tagline": "TagBill",
+      "alternateName": "TagBill",
+      "shortDescription": "TagBill is a jewellery business application, available as both a mobile app and a web app with an online catalogue, designed to simplify jewellery-related business operations and management workflows.",
+      "description": "TagBill is a jewellery business application, available as a mobile app and a web app with an online catalogue: jewellery tag designer and bulk printer, gold and silver customer estimates on the live rate, and a per-shop online catalogue with an admin back office.",
       "logo": "assets/products/jbone.png",
       "screenshot": "jb-one/assets/screens/web-shop-home.webp",
       "operatingSystem": "Android, Web",
@@ -178,28 +178,28 @@
         "message": "Hi, I would like a free trial of {{products.jb-one.name}}. Please create my login and set it up for my shop."
       },
       "liveShop": {
-        "_comment": "A real shop running on JB One, linked from the JB One page. Remove or change it if the shop asks.",
+        "_comment": "A real shop running on TagBill, linked from the TagBill page. Remove or change it if the shop asks.",
         "name": "T.N Mani Gopi Jewellers",
         "url": "https://tnmgopijewellers.runasp.net/shop/tnm-gopi-jewellers"
       }
     },
 
     "jb-catalogue": {
-      "_comment": "The online-catalogue half of JB One, now its own product page (jb-catalogue/). The mobile tag/estimate app is 'jb-one' above; both are part of the same JB One product family.",
+      "_comment": "The online-catalogue half of TagBill, now its own product page (jb-catalogue/). The mobile tag/estimate app is 'jb-one' above; both are part of the same TagBill product family.",
       "name": "JB Catalogue",
       "path": "jb-catalogue/",
       "url": "",
       "tagline": "Jewellery Shop Online Catalogue",
-      "shortDescription": "JB Catalogue is the customer-facing website side of JB One: a jewellery shop's own online catalogue, with wishlist, WhatsApp enquiries and an admin back office, published on the shop's own web address.",
-      "description": "JB Catalogue is the web side of JB One: an online catalogue a jewellery shop publishes on its own address, with a product grid, a wishlist, WhatsApp enquiries, optional online ordering, and an admin back office shop staff use to manage products and photos.",
+      "shortDescription": "JB Catalogue is the customer-facing website side of TagBill: a jewellery shop's own online catalogue, with wishlist, WhatsApp enquiries and an admin back office, published on the shop's own web address.",
+      "description": "JB Catalogue is the web side of TagBill: an online catalogue a jewellery shop publishes on its own address, with a product grid, a wishlist, WhatsApp enquiries, optional online ordering, and an admin back office shop staff use to manage products and photos.",
       "logo": "assets/products/jb-catalogue.png",
-      "_logo": "Placeholder (a copy of the JB One app icon) until the real JB Catalogue logo supplied by the user is saved into the repo and this path is pointed at it.",
+      "_logo": "Placeholder (a copy of the TagBill app icon) until the real JB Catalogue logo supplied by the user is saved into the repo and this path is pointed at it.",
       "screenshot": "jb-catalogue/assets/screens/web-shop-home.webp",
       "operatingSystem": "Web",
       "applicationCategory": "BusinessApplication",
       "inLanguage": ["en", "ta"],
       "liveShop": {
-        "_comment": "Same live example as JB One above.",
+        "_comment": "Same live example as TagBill above.",
         "name": "T.N Mani Gopi Jewellers",
         "url": "https://tnmgopijewellers.runasp.net/shop/tnm-gopi-jewellers"
       }
@@ -262,6 +262,9 @@
       "operatingSystem": "Android",
       "applicationCategory": "BusinessApplication",
       "inLanguage": ["en"],
+      "playStore": {
+        "packageId": "com.tmbtech.sharkpanda"
+      },
       "trial": {
         "available": false
       }
@@ -279,10 +282,10 @@
       "file": "index.html",
       "path": "",
       "title": "{{company.name}} | Software, ERP & Mobile Apps by {{company.founder.name}}",
-      "description": "{{company.name}}, founded by {{company.founder.name}}, builds ERP, business software, mobile apps and AI projects: LedGo ERP, GasOne, JB One, SharkPanda and more.",
+      "description": "{{company.name}}, founded by {{company.founder.name}}, builds ERP, business software, mobile apps and AI projects: LedGo ERP, GasOne, TagBill, SharkPanda and more.",
       "ogTitle": "{{company.name}} | Software & Technology Solutions by {{company.founder.name}}",
       "ogImage": "assets/og/tmb-tech.jpg",
-      "ogAlt": "{{company.name}}, founded by {{company.founder.name}}: software and technology solutions. Products include LedGo ERP, GasOne, JB One, SharkPanda and more.",
+      "ogAlt": "{{company.name}}, founded by {{company.founder.name}}: software and technology solutions. Products include LedGo ERP, GasOne, TagBill, SharkPanda and more.",
       "siteName": "{{company.name}}",
       "sitemap": {
         "priority": "1.0",
@@ -421,12 +424,12 @@
       "file": "jb-one/index.html",
       "path": "jb-one/",
       "product": "jb-one",
-      "title": "JB One | Jewellery Tags, Estimates & Catalogue | {{company.name}}",
-      "description": "JB One by {{company.name}}: print jewellery tags, prepare gold and silver estimates on the live rate, and put your catalogue online. Mobile and web app, free trial.",
-      "ogTitle": "JB One | Jewellery Tags, Estimates & Catalogue",
+      "title": "TagBill | Jewellery Tags, Estimates & Catalogue | {{company.name}}",
+      "description": "TagBill by {{company.name}}: print jewellery tags, prepare gold and silver estimates on the live rate, and put your catalogue online. Mobile and web app, free trial.",
+      "ogTitle": "TagBill | Jewellery Tags, Estimates & Catalogue",
       "ogImage": "jb-one/assets/og.jpg",
-      "ogAlt": "JB One by {{company.name}}: the app and the online catalogue.",
-      "siteName": "JB One by {{company.name}}",
+      "ogAlt": "TagBill by {{company.name}}: the app and the online catalogue.",
+      "siteName": "TagBill by {{company.name}}",
       "sitemap": {
         "priority": "0.9",
         "changefreq": "monthly",
@@ -438,12 +441,12 @@
       "file": "jb-one/privacy-policy/index.html",
       "path": "jb-one/privacy-policy/",
       "product": "jb-one",
-      "title": "Privacy Policy | JB One by {{company.name}}",
-      "description": "Privacy Policy for the JB One app and web catalogue: what information is handled, how permissions are used, third-party services, storage and your choices.",
-      "ogTitle": "Privacy Policy | JB One by {{company.name}}",
+      "title": "Privacy Policy | TagBill by {{company.name}}",
+      "description": "Privacy Policy for the TagBill app and web catalogue: what information is handled, how permissions are used, third-party services, storage and your choices.",
+      "ogTitle": "Privacy Policy | TagBill by {{company.name}}",
       "ogImage": "jb-one/assets/og.jpg",
-      "ogAlt": "JB One by {{company.name}}",
-      "siteName": "JB One by {{company.name}}",
+      "ogAlt": "TagBill by {{company.name}}",
+      "siteName": "TagBill by {{company.name}}",
       "sitemap": { "priority": "0.3", "changefreq": "yearly", "images": [] }
     },
 

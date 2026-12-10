@@ -83,7 +83,7 @@ p { color: var(--muted); }
   .container { padding-inline: 32px; }
 }
 
-section, .section { scroll-margin-top: var(--header-h); }
+section, .section, #main-content { scroll-margin-top: calc(var(--header-h) + 12px); }
 
 /* ---------- Skip link ---------- */
 .skip-link {
@@ -324,7 +324,8 @@ textarea:focus-visible {
     top: var(--header-h);
     right: -360px;
     width: min(320px, 85vw);
-    height: calc(100vh - var(--header-h) - 12px);
+    max-height: calc(100dvh - var(--header-h) - 12px);
+    overscroll-behavior: contain;
     border-radius: 20px;
     background: rgba(255, 255, 255, 0.94);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
@@ -359,7 +360,13 @@ textarea:focus-visible {
 }
 
 /* ---------- Hero ---------- */
-.hero { padding-block: 64px 96px; overflow: hidden; }
+.hero {
+  padding-block: clamp(56px, 7vw, 108px);
+  overflow: hidden;
+  border-bottom: 1px solid #e2eaf6;
+  background: radial-gradient(ellipse at 82% 22%, #e8f0ff 0%, transparent 56%),
+    linear-gradient(180deg, #f8fbff, #fff 88%);
+}
 
 .hero-inner {
   display: grid;
@@ -382,8 +389,16 @@ textarea:focus-visible {
   margin-bottom: 16px;
 }
 
-.hero-content h1 { color: var(--text); margin-bottom: 20px; }
-.hero-text { font-size: 1.1rem; max-width: 52ch; margin-bottom: 32px; }
+.hero-content h1 {
+  color: var(--text);
+  font-size: clamp(2.15rem, 4.3vw, 3.75rem);
+  font-weight: 760;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  margin-bottom: 22px;
+}
+.hero-text { color: #475569; font-size: clamp(1rem, 1.5vw, 1.15rem); max-width: 49ch; margin-bottom: 30px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
 
 .hero-visual { position: relative; min-height: 340px; }
@@ -476,7 +491,9 @@ textarea:focus-visible {
 /* Hero product panel */
 .app-panel {
   padding: 18px;
-  background: linear-gradient(180deg, #ffffff, #f8faff);
+  border-color: #cfddf2;
+  background: linear-gradient(180deg, #fff, #f3f7fe);
+  box-shadow: 0 24px 60px -22px #244d8647, inset 0 1px #fff;
 }
 .app-panel-head {
   display: flex;
@@ -497,9 +514,6 @@ textarea:focus-visible {
   border: 1px solid var(--border);
   border-radius: 14px;
   box-shadow: 0 8px 18px -12px rgba(15, 23, 42, 0.3);
-  opacity: 0;
-  transform: translateX(-14px);
-  transition: opacity 600ms ease, transform 600ms cubic-bezier(.2,.7,.2,1);
 }
 .app-row img {
   width: 44px;
@@ -535,14 +549,26 @@ textarea:focus-visible {
   background: linear-gradient(135deg, var(--accent-blue-1), var(--accent-indigo-2));
 }
 
-.panel-in .app-row { opacity: 1; transform: none; }
-.panel-in .app-row:nth-of-type(2) { transition-delay: 80ms; }
-.panel-in .app-row:nth-of-type(3) { transition-delay: 160ms; }
-.panel-in .app-row:nth-of-type(4) { transition-delay: 240ms; }
-.panel-in .app-row:nth-of-type(5) { transition-delay: 320ms; }
-.panel-in .app-row:nth-of-type(6) { transition-delay: 400ms; }
-.panel-in .app-row:nth-of-type(7) { transition-delay: 480ms; }
-.panel-in .app-row:nth-of-type(8) { transition-delay: 560ms; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-content > * {
+    animation: hero-enter 520ms cubic-bezier(.2,.7,.2,1) backwards;
+  }
+  .hero-content h1 { animation-delay: 60ms; }
+  .hero-content .hero-text { animation-delay: 110ms; }
+  .hero-content .hero-actions, .hero-content .ai-note { animation-delay: 160ms; }
+  .app-row { animation: hero-enter 480ms cubic-bezier(.2,.7,.2,1) backwards; }
+  .app-row:nth-of-type(2) { animation-delay: 80ms; }
+  .app-row:nth-of-type(3) { animation-delay: 120ms; }
+  .app-row:nth-of-type(4) { animation-delay: 160ms; }
+  .app-row:nth-of-type(5) { animation-delay: 200ms; }
+  .app-row:nth-of-type(6) { animation-delay: 240ms; }
+  .app-row:nth-of-type(7) { animation-delay: 280ms; }
+  .app-row:nth-of-type(8) { animation-delay: 320ms; }
+
+  @keyframes hero-enter {
+    from { opacity: 0; translate: 0 12px; }
+  }
+}
 
 @media (max-width: 480px) {
   .app-row {
@@ -721,7 +747,7 @@ textarea:focus-visible {
 .section { padding-block: 88px; }
 .section-alt { background: var(--surface); }
 .section-head { max-width: 60ch; margin-bottom: 44px; }
-.section-head h2 { margin-bottom: 12px; }
+.section-head h2 { margin-bottom: 12px; letter-spacing: -0.035em; text-wrap: balance; }
 .section-head-left { max-width: none; }
 
 .card-grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
@@ -1214,36 +1240,28 @@ textarea:focus-visible {
 .modal-visit-link { margin-top: 8px; }
 
 /* ---------- Scroll reveal ---------- */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 600ms ease, transform 600ms ease;
-}
-.reveal.in-view { opacity: 1; transform: translateY(0); }
-
-/* ---------- Mobile: cards flip up in 3D as they scroll into view ---------- */
-@supports (animation-timeline: view()) {
-  @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
-    .product-card,
-    .solution-card,
-    .why-card,
-    .project-card {
-      animation: cardFlipUp linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 90%;
-    }
+@media (prefers-reduced-motion: no-preference) {
+  .has-scroll-reveal .reveal:not(.in-view):not(:focus-within) {
+    opacity: 0;
+    translate: 0 16px;
   }
-}
-@keyframes cardFlipUp {
-  from { transform: perspective(900px) rotateX(28deg) translateY(40px) scale(0.92); }
-  to   { transform: perspective(900px) rotateX(0) translateY(0) scale(1); }
+
+  .has-scroll-reveal .reveal.in-view {
+    animation: reveal-in 480ms cubic-bezier(.2, .65, .3, 1) var(--reveal-delay, 0ms) backwards;
+  }
+
+  .has-scroll-reveal .reveal:focus-within { animation: none; }
+
+  @keyframes reveal-in {
+    from { opacity: 0; translate: 0 16px; }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .app-row { opacity: 1; transform: none; }
-  .parallax-el { transform: none !important; }
+  .parallax-el, .hero-stage { transform: none !important; }
   * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
 
@@ -1363,7 +1381,7 @@ html.lite .marquee-track, html.lite .float-card, html.lite .floating-icon, html.
 html.lite .device, html.lite .device-printer, html.lite .cta-grid, html.lite .hero-glow { animation: none !important; }
 html.lite [data-stage], html.lite .stage-in, html.lite .st-stage-in, html.lite .hero-stage { transform: none !important; }
 html.lite .hdr-in::before, html.lite .header-inner::before { background: var(--hdr-bg-solid, rgba(255, 255, 255, 0.97)) !important; }
-html.lite .reveal { transition-duration: 0.2s !important; }
+html.lite .reveal.in-view { animation-duration: 200ms; animation-delay: 0ms; }
 
 /* ---------- "Built faster with AI" note in the hero ---------- */
 .ai-note {

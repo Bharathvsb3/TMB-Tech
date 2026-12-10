@@ -25,12 +25,12 @@ tmb-tech/
 │
 ├── ledgo-erp/           LedGo ERP product site (self-contained: own css/js/assets)
 ├── gasone/              GasOne product site + privacy-policy/ + guide/
-├── jb-one/              JB One product site (app + web catalogue) + privacy-policy/
+├── jb-one/              TagBill product site (app + web catalogue) + privacy-policy/
 ├── products/            Old product URLs, now redirect stubs to the three sites above
 │
 ├── assets/
 │   ├── logo/           Real TMB Tech logo (lockup + favicon, cropped from the source artwork)
-│   ├── products/       Real app icons for LedGo ERP, GasOne and JB One
+│   ├── products/       Real app icons for LedGo ERP, GasOne and TagBill
 │   ├── projects/       Reserved for real project screenshots
 │   └── icons/          Reserved for any additional icon assets
 │
@@ -62,9 +62,9 @@ python tools/render.py --lint   # any contact detail still typed into a page?
 
 Run `--check` before you push: it fails if `settings.json` is invalid (and tells you the exact line) or if any published page is out of date with `settings.json` / `_src/`.
 
-**Google Play badges:** each product has a `playStore` block in `settings.json` (`packageId`, `live`, `comingSoon`). The official "Get it on Google Play" badge appears on the company site and the product sites only when `live` is `true`, and links to `https://play.google.com/store/apps/details?id=<packageId>`. Set `live` to `true` the day a listing goes public. With `"comingSoon": true` and `live` still `false`, a "Coming soon on Google Play" label shows instead. An app can override the label with its own `soonText`. JB One is live. GasOne (`com.jbtech.gasone`) was submitted and is in review (expected about 5 days after 25 Sep 2026); its store page still returned 404, so it shows the label "On Google Play soon: in review" instead of a badge that would not open. **When Google Play publishes it, set `products.gasone.playStore.live` to `true`** and the label turns into the real badge on the company site and on GasOne's own site.
+**Google Play badges:** each product has a `playStore` block in `settings.json` (`packageId`, `live`, `comingSoon`). The official "Get it on Google Play" badge appears on the company site and the product sites only when `live` is `true`, and links to `https://play.google.com/store/apps/details?id=<packageId>`. Set `live` to `true` the day a listing goes public. With `"comingSoon": true` and `live` still `false`, a "Coming soon on Google Play" label shows instead. An app can override the label with its own `soonText`. TagBill is live. GasOne (`com.jbtech.gasone`) was submitted and is in review (expected about 5 days after 25 Sep 2026); its store page still returned 404, so it shows the label "On Google Play soon: in review" instead of a badge that would not open. **When Google Play publishes it, set `products.gasone.playStore.live` to `true`** and the label turns into the real badge on the company site and on GasOne's own site.
 
-**Hero backgrounds and scrolling:** every site has a star/grid style hero with its own effect and its own parallax. JB One: gold stars and a 3D tilt. GasOne: rising embers and layers that slide apart (`data-parallax="explode"`). LedGo ERP: soft glowing motes, a cursor spotlight and devices that fan out. Company site: a moving network that reaches for the cursor. The canvas effects live in `js/hero-fx.js` (`<canvas class="fx-canvas" data-fx="stars|embers|motes|net">`, colours from `--fx-1..3`). On a computer that scrolls badly, `js/perf.js` switches the page to lite mode by itself (no blur, no glow, no canvas, no tilt) and remembers it; add `?lite=1` to any address to try it, `?lite=0` to switch it off again.
+**Hero backgrounds and scrolling:** every site has a star/grid style hero with its own effect and its own parallax. TagBill: gold stars and a 3D tilt. GasOne: rising embers and layers that slide apart (`data-parallax="explode"`). LedGo ERP: soft glowing motes, a cursor spotlight and devices that fan out. Company site: a moving network that reaches for the cursor. The canvas effects live in `js/hero-fx.js` (`<canvas class="fx-canvas" data-fx="stars|embers|motes|net">`, colours from `--fx-1..3`). On a computer that scrolls badly, `js/perf.js` switches the page to lite mode by itself (no blur, no glow, no canvas, no tilt) and remembers it; add `?lite=1` to any address to try it, `?lite=0` to switch it off again.
 
 **Free trial:** the wording lives in the top-level `trial` block, and each product turns it on or off with `products.<name>.trial.available`. "Request free trial" buttons scroll to the contact form, fill in that product's `trial.message`, and the email arrives with the subject "Free trial request (Product) from Name". Elements are switched on and off in the HTML with `data-tmb-if="<path in settings.json>"`.
 
@@ -72,7 +72,7 @@ Run `--check` before you push: it fails if `settings.json` is invalid (and tells
 
 ## Sections
 
-Home · Products (LedGo ERP, GasOne, JB One) · Solutions · Projects (Gro Shipper, Gro Fleet, Timekeeper Console, Stellar) · Technologies · How We Build · About · Contact.
+Home · Products (LedGo ERP, GasOne, TagBill) · Solutions · Projects (Gro Shipper, Gro Fleet, Timekeeper Console, Stellar) · Technologies · How We Build · About · Contact.
 
 ## Theming
 
@@ -119,7 +119,7 @@ Each product has its own site folder that carries its own brand, screens, contac
 | --- | --- | --- |
 | `ledgo-erp/` | LedGo ERP: features, Online Store walkthrough, devices, themes, FAQ | none |
 | `gasone/` | GasOne: features, screens, roles, Tamil/English flip | `privacy-policy/`, `guide/` (the full user guide) |
-| `jb-one/` | JB One: mobile app + online catalogue | `privacy-policy/` |
+| `jb-one/` | TagBill: mobile app + online catalogue | `privacy-policy/` |
 
 `gasone/` and `jb-one/` share one template (`css/product.css`, `js/product.js`, kept identical in both folders) and differ only in `css/theme.css` (brand tokens) and `index.html` (content). The screenshots in `gasone/assets/screens/` and `jb-one/assets/screens/` are HTML recreations of the real screens, rendered with sample data. They are not captures of a live customer's data.
 

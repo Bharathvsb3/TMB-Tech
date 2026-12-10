@@ -48,7 +48,12 @@
     document.addEventListener("click", function (e) {
       if (document.body.classList.contains("nav-open") && !e.target.closest(".nav") && !e.target.closest(".nav-btn")) closeNav();
     });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeNav(); });
+    window.matchMedia("(max-width: 1040px)").addEventListener("change", closeNav);
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !document.body.classList.contains("nav-open")) return;
+      closeNav();
+      navBtn.focus();
+    });
   }
 
   /* ---------- Active nav link ---------- */
@@ -249,35 +254,47 @@
     });
   }
 
-  /* ---------- Tap-to-enlarge screenshots ---------- */
-  (function () {
-    var box = null;
-    function close() {
-      if (!box) return;
-      box.remove(); box = null;
-      document.body.classList.remove("lb-open");
-    }
-    document.addEventListener("click", function (e) {
-      if (box) { if (e.target === box || e.target.closest(".lb-close")) close(); return; }
-      var img = e.target.closest && e.target.closest(".frame-web img, .frame-phone img");
-      if (!img) return;
-      var wide = !!img.closest(".frame-web");
-      box = document.createElement("div");
-      box.className = "lightbox" + (wide ? " wide" : "");
-      box.setAttribute("role", "dialog");
-      box.setAttribute("aria-modal", "true");
-      box.setAttribute("aria-label", img.alt || "Screenshot");
-      box.innerHTML = '<button type="button" class="lb-close" aria-label="Close">&times;</button>';
-      var big = document.createElement("img");
-      big.src = img.getAttribute("data-full") || img.currentSrc || img.src;
-      big.alt = img.alt;
-      box.appendChild(big);
-      document.body.appendChild(box);
-      document.body.classList.add("lb-open");
-      box.querySelector(".lb-close").focus();
+  /* ---------- Screenshot viewer ---------- */
+  var screenshots = ".frame-web img, .frame-phone img";
+  function openScreenshot(img) {
+    var dialog = document.createElement("dialog");
+    dialog.className = "lightbox" + (img.closest(".frame-web") ? " wide" : "");
+    dialog.setAttribute("aria-label", "Screenshot preview");
+    dialog.innerHTML = '<button type="button" class="lb-close" aria-label="Close screenshot">&times;</button>';
+    var enlarged = document.createElement("img");
+    enlarged.src = img.getAttribute("data-full") || img.currentSrc || img.src;
+    enlarged.alt = img.alt;
+    dialog.appendChild(enlarged);
+
+    var trigger = document.activeElement;
+    dialog.addEventListener("click", function (e) {
+      if (e.target === dialog || e.target.closest(".lb-close")) dialog.close();
     });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
-  })();
+    dialog.addEventListener("close", function () {
+      dialog.remove();
+      document.body.classList.remove("lb-open");
+      if (trigger && trigger !== document.body) trigger.focus();
+    });
+    document.body.appendChild(dialog);
+    dialog.showModal();
+    document.body.classList.add("lb-open");
+  }
+
+  document.querySelectorAll(screenshots).forEach(function (img) {
+    if (img.closest('[aria-hidden="true"]')) return;
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.setAttribute("aria-label", img.alt ? "Enlarge: " + img.alt : "Enlarge screenshot");
+    img.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      openScreenshot(img);
+    });
+  });
+  document.addEventListener("click", function (e) {
+    var img = e.target.closest(screenshots);
+    if (img) openScreenshot(img);
+  });
 
   /* ---------- Footer year ---------- */
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });

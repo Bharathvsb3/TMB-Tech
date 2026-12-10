@@ -1387,10 +1387,13 @@
       }
     });
 
+    window.matchMedia("(max-width: 1024px)").addEventListener("change", closeMenu);
+
     // Escape is the same "dismiss this overlay" gesture, keyboard-side.
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && isOpen()) {
         closeMenu();
+        toggle.focus();
       }
     });
   }

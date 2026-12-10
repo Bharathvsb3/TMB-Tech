@@ -2,7 +2,7 @@
    Hero background effects. One small engine, four different looks, chosen
    per site with  <canvas class="fx-canvas" data-fx="...">  inside the hero:
 
-     stars   twinkling dust and sparkles that drift with the pointer   (JB One)
+     stars   twinkling dust and sparkles that drift with the pointer   (TagBill)
      embers  warm sparks rising from the bottom                        (GasOne)
      motes   big soft pollen-like glows drifting across, plus a soft
              spotlight that follows the cursor                         (LedGo ERP)

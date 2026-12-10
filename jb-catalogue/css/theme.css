@@ -1,4 +1,4 @@
-/* JB One brand tokens: the app's gold & rose-gold palette (lib/main.dart)
+/* TagBill brand tokens: the app's gold & rose-gold palette (lib/main.dart)
    with the web catalogue's ivory paper (site.css). */
 :root {
   --font-head: "Playfair Display", Georgia, "Times New Roman", serif;
@@ -63,7 +63,7 @@
   --brand-track: 0.08em;
 }
 
-/* JB One-specific touches */
+/* TagBill-specific touches */
 .hero .eyebrow { color: #edd17a; }
 .hero .btn-g { background: rgba(255, 248, 238, 0.06); color: #fff8ee; border-color: rgba(237, 209, 122, 0.35); }
 .hero .btn-g:hover { border-color: #edd17a; }
