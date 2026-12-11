@@ -253,6 +253,8 @@
       var form = document.querySelector("#contact-form, #contactForm");
       if (!product || !form) return;
       e.preventDefault();
+      var topic = form.querySelector("#cf-topic");
+      if (topic) topic.value = trigger.getAttribute("data-trial-request");
       var box = form.querySelector("textarea");
       if (box) {
         box.value = (product.trial && product.trial.message) || "";

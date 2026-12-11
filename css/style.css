@@ -1100,6 +1100,7 @@ textarea:focus-visible {
   color: var(--text);
   margin-bottom: 8px;
 }
+.form-field select,
 .form-field input,
 .form-field textarea {
   padding: 12px 14px;
@@ -1110,6 +1111,7 @@ textarea:focus-visible {
   font-size: 0.95rem;
   transition: border-color var(--transition), box-shadow var(--transition);
 }
+.form-field select:focus,
 .form-field input:focus,
 .form-field textarea:focus {
   outline: none;
@@ -1435,4 +1437,21 @@ html.lite .reveal.in-view { animation-duration: 200ms; animation-delay: 0ms; }
   .fp-photo { width: 180px; height: 180px; }
   .fp-grid, .fp-grid-2 { grid-template-columns: 1fr; }
   .fp-contact li { grid-template-columns: 90px 1fr; padding: 12px 16px; }
+}
+
+/* Expandable product walkthroughs */
+.workflow-choice { background: white; border: 1px solid var(--border); border-radius: 14px; margin-top: 12px; }
+.workflow-choice[open] { border-color: #b4c9ec; }
+.workflow-choice summary { cursor: pointer; padding: 18px 24px; font-weight: 650; color: var(--text); }
+.workflow-choice summary::marker { color: var(--primary); }
+.workflow-choice summary:focus-visible { outline: 3px solid var(--primary); border-radius: 14px; }
+.workflow-detail { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 28px; padding: 4px 24px 24px; }
+.workflow-copy p { margin-block: 12px; max-width: 58ch; }
+.workflow-copy .hero-actions { margin-top: 20px; }
+.workflow-detail figure { background: var(--surface); border-radius: 10px; padding: 12px; }
+.workflow-detail img { width: 100%; height: 260px; object-fit: contain; }
+#cf-topic { scroll-margin-block: calc(var(--header-h) + 20px); max-width: 100%; }
+@media (max-width: 700px) {
+  .workflow-detail { grid-template-columns: 1fr; gap: 16px; }
+  .workflow-detail img { height: 210px; }
 }

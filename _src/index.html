@@ -61,7 +61,7 @@
 
 <main id="main-content">
 
-  <!-- HERO -->
+<!-- HERO -->
   <section class="hero" id="home">
     <div class="hero-grid-lines" aria-hidden="true"></div>
     <canvas class="fx-canvas" data-fx="net" aria-hidden="true"></canvas>
@@ -71,10 +71,9 @@
         <h1>Software built around your business</h1>
         <p class="hero-text">{{company.name}} builds web and mobile apps, ERP systems, and custom software. Start with an existing product or build a solution around the way your team works.</p>
         <div class="hero-actions">
-          <a href="#products" class="btn btn-primary">Explore Products</a>
-          <a href="#projects" class="btn btn-secondary">View Projects</a>
+          <a href="#workflows" class="btn btn-primary">Find a product</a>
+          <a href="#contact" class="btn btn-secondary">Discuss your workflow</a>
         </div>
-        <p class="ai-note"><span class="ai-note-dot" aria-hidden="true"></span><span><strong>We build AI projects too.</strong> Ask us about AI for your workflow.</span></p>
       </div>
 
       <div class="hero-visual" aria-hidden="true">
@@ -174,55 +173,63 @@
     </div>
   </section>
 
-  <!-- AT A GLANCE -->
-  <section class="stats" aria-label="{{company.name}} at a glance">
-    <div class="container stats-grid">
-      <div class="stat reveal">
-        <span class="stat-num" data-count="3">3</span>
-        <span class="stat-label">Products built</span>
-      </div>
-      <div class="stat reveal">
-        <span class="stat-num" data-count="4">4</span>
-        <span class="stat-label">Projects built</span>
-      </div>
-      <div class="stat reveal">
-        <span class="stat-num" data-count="17">17</span>
-        <span class="stat-label">Technologies in use</span>
-      </div>
-      <div class="stat reveal">
-        <span class="stat-num" data-count="3">3</span>
-        <span class="stat-label">Platforms: Mobile, Web &amp; Backend</span>
-      </div>
+  <section class="section section-alt" id="workflows">
+    <div class="container">
+      <div class="section-head"><h2>Which product fits your counter?</h2><p>Start with the job your team handles most often.</p></div>
+      <details name="product-workflow" class="workflow-choice" open>
+        <summary>Prepare a jewellery estimate</summary>
+        <div class="workflow-detail">
+          <div class="workflow-copy">
+            <h3>{{products.jb-one.name}}</h3>
+            <p>Start at the counter with a metal, weight and rate. Review the estimate before moving to tag printing.</p>
+            <p>For a demo, bring one sample item and the fields you need on its printed tag.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="jb-one/">Explore {{products.jb-one.name}}</a>
+              <a class="btn btn-outline" href="#cf-topic" data-enquiry-product="jb-one">Ask about {{products.jb-one.name}}</a>
+            </div>
+          </div>
+          <figure><img src="jb-one/assets/screens/app-calculator-md.webp" width="520" height="1125" loading="lazy" alt="Gold and silver estimate calculator in TagBill"></figure>
+        </div>
+      </details>
+      <details name="product-workflow" class="workflow-choice">
+        <summary>Take an online shop order</summary>
+        <div class="workflow-detail">
+          <div class="workflow-copy">
+            <h3>{{products.public-shop.name}}</h3>
+            <p>Follow a shopper from the product page to the bag and delivery details. The order history shows what the customer can look up afterwards.</p>
+            <p>For a demo, choose one item and a typical delivery area so you can walk through checkout.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="customer-order-entry/">Explore {{products.public-shop.name}}</a>
+              <a class="btn btn-outline" href="#cf-topic" data-enquiry-product="public-shop">Ask about {{products.public-shop.name}}</a>
+            </div>
+          </div>
+          <figure><img src="customer-order-entry/assets/screens/13-my-orders-desktop-md.webp" width="640" height="400" loading="lazy" alt="Order history in Customer Order Entry"></figure>
+        </div>
+      </details>
+      <details name="product-workflow" class="workflow-choice">
+        <summary>Book a workshop appointment</summary>
+        <div class="workflow-detail">
+          <div class="workflow-copy">
+            <h3>{{products.bikeshop.name}}</h3>
+            <p>Start on the rider’s booking screen. Then explore how the service centre uses separate admin and worker panels to organise the job.</p>
+            <p>For a demo, bring one common service request and identify who handles it at each stage.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="bikeshop/">Explore {{products.bikeshop.name}}</a>
+              <a class="btn btn-outline" href="#cf-topic" data-enquiry-product="bikeshop">Ask about {{products.bikeshop.name}}</a>
+            </div>
+          </div>
+          <figure><img src="bikeshop/assets/screens/booking-md.webp" width="760" height="475" loading="lazy" alt="Customer booking screen in BikeShop Manager"></figure>
+        </div>
+      </details>
     </div>
   </section>
 
-  <!-- COMPANY INTRO -->
-  <section class="intro">
-    <div class="container intro-inner reveal">
-      <div class="intro-text">
-        <h2>Software Built Around Real Business Needs</h2>
-        <p>{{company.name}} develops software focused on practical business workflows. From daily billing and inventory to fleet operations and customer management, our applications are built to fit the way businesses actually work.</p>
-      </div>
-      <ul class="intro-tags">
-        <li>Billing</li>
-        <li>Inventory</li>
-        <li>Business Management</li>
-        <li>Fleet Operations</li>
-        <li>Customer Management</li>
-        <li>Data Management</li>
-        <li>Mobile Applications</li>
-        <li>Web Applications</li>
-        <li>API-based Systems</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- PRODUCTS -->
+<!-- PRODUCTS -->
   <section class="section" id="products">
     <div class="container">
       <div class="section-head reveal">
         <h2>Our Products</h2>
-        <p>Software solutions designed for specific business needs.</p>
+        <p>Explore product screens, supported tasks and setup details before choosing a demo.</p>
       </div>
 
       <div class="card-grid product-grid">
@@ -366,93 +373,7 @@
     </div>
   </section>
 
-  <!-- SOLUTIONS -->
-  <section class="section section-alt" id="solutions">
-    <div class="container">
-      <div class="section-head reveal">
-        <h2>Solutions We Build</h2>
-      </div>
-
-      <div class="card-grid solution-grid">
-        <div class="solution-card reveal" data-tilt>
-          <div class="card-icon icon-grad-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="21"/></svg></div>
-          <h3>Business Management</h3>
-          <p>Software for managing day-to-day business operations.</p>
-        </div>
-        <div class="solution-card reveal" data-tilt>
-          <div class="card-icon icon-grad-purple" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h12"/></svg></div>
-          <h3>ERP &amp; POS</h3>
-          <p>Billing, inventory and business management systems.</p>
-        </div>
-        <div class="solution-card reveal" data-tilt>
-          <div class="card-icon icon-grad-teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg></div>
-          <h3>Mobile Applications</h3>
-          <p>Android and cross-platform business applications.</p>
-        </div>
-        <div class="solution-card reveal" data-tilt>
-          <div class="card-icon icon-grad-orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-          <h3>Web Applications</h3>
-          <p>Responsive business websites, dashboards and management portals.</p>
-        </div>
-        <div class="solution-card reveal" data-tilt>
-          <div class="card-icon icon-grad-pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><circle cx="12" cy="12" r="3"/></svg></div>
-          <h3>Backend &amp; APIs</h3>
-          <p>REST APIs and backend systems using modern .NET technologies.</p>
-        </div>
-        <div class="solution-card reveal" data-tilt>
-          <div class="card-icon icon-grad-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 1.66 3.13 3 7 3s7-1.34 7-3V5"/><path d="M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3"/></svg></div>
-          <h3>Database Solutions</h3>
-          <p>Structured database-driven applications and data management systems.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHY TMB TECH -->
-  <section class="section why">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Why {{company.name}}</p>
-        <h2>One company, from the first screen to the database</h2>
-        <p>We design, build and maintain the whole stack ourselves, so the app, the portal and the backend are made to work together from day one.</p>
-      </div>
-
-      <div class="why-grid">
-        <div class="why-card reveal" data-tilt>
-          <div class="card-icon icon-grad-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="20" height="14" rx="2"/><rect x="6" y="7" width="5" height="10" rx="1"/><line x1="8" y1="21" x2="16" y2="21"/></svg></div>
-          <h3>End-to-end delivery</h3>
-          <p>Mobile app, web portal, REST API and database, built by one company so nothing is stitched together later.</p>
-        </div>
-        <div class="why-card reveal" data-tilt>
-          <div class="card-icon icon-grad-teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
-          <h3>Built from real workflows</h3>
-          <p>Every product starts from how the business actually runs: the billing counter, the delivery route, the jewellery tag.</p>
-        </div>
-        <div class="why-card reveal" data-tilt>
-          <div class="card-icon icon-grad-purple" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
-          <h3>Local language ready</h3>
-          <p>Products like GasOne ship with Tamil and English support, so the people using them every day are comfortable.</p>
-        </div>
-        <div class="why-card reveal" data-tilt>
-          <div class="card-icon icon-grad-orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12v9H4v-9"/><rect x="2" y="7" width="20" height="5" rx="1"/><path d="M12 21V7M12 7H8a2 2 0 1 1 2-2c0 2 2 2 2 2zM12 7h4a2 2 0 1 0-2-2c0 2-2 2-2 2z"/></svg></div>
-          <h3>Try before you commit</h3>
-          <p>{{trial.text}}</p>
-        </div>
-        <div class="why-card reveal" data-tilt>
-          <div class="card-icon icon-grad-pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-          <h3>Talk to the builder</h3>
-          <p>You speak directly with the founder who designs and writes the software, not a sales queue.</p>
-        </div>
-        <div class="why-card reveal" data-tilt>
-          <div class="card-icon icon-grad-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-          <h3>Deployed and maintained</h3>
-          <p>We deploy the solution for real-world use and keep maintaining it after launch, not just hand over code.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
+<!-- PROJECTS -->
   <section class="section" id="projects">
     <div class="container">
       <div class="section-head reveal">
@@ -515,7 +436,81 @@
     </div>
   </section>
 
-  <!-- TECHNOLOGIES -->
+<!-- SOLUTIONS -->
+  <section class="section section-alt" id="solutions">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Solutions We Build</h2>
+      </div>
+
+      <div class="card-grid solution-grid">
+        <div class="solution-card reveal" data-tilt>
+          <div class="card-icon icon-grad-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="21"/></svg></div>
+          <h3>Business Management</h3>
+          <p>Software for managing day-to-day business operations.</p>
+        </div>
+        <div class="solution-card reveal" data-tilt>
+          <div class="card-icon icon-grad-purple" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h12"/></svg></div>
+          <h3>ERP &amp; POS</h3>
+          <p>Billing, inventory and business management systems.</p>
+        </div>
+        <div class="solution-card reveal" data-tilt>
+          <div class="card-icon icon-grad-teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg></div>
+          <h3>Mobile Applications</h3>
+          <p>Android and cross-platform business applications.</p>
+        </div>
+        <div class="solution-card reveal" data-tilt>
+          <div class="card-icon icon-grad-orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <h3>Web Applications</h3>
+          <p>Responsive business websites, dashboards and management portals.</p>
+        </div>
+        <div class="solution-card reveal" data-tilt>
+          <div class="card-icon icon-grad-pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3>Backend &amp; APIs</h3>
+          <p>REST APIs and backend systems using modern .NET technologies.</p>
+        </div>
+        <div class="solution-card reveal" data-tilt>
+          <div class="card-icon icon-grad-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 1.66 3.13 3 7 3s7-1.34 7-3V5"/><path d="M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3"/></svg></div>
+          <h3>Database Solutions</h3>
+          <p>Structured database-driven applications and data management systems.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- HOW WE BUILD -->
+  <section class="section" id="approach">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>How We Build</h2>
+      </div>
+
+      <ol class="timeline">
+        <li class="timeline-step reveal">
+          <span class="step-number">01</span>
+          <h3>Understand</h3>
+          <p>Walk through one real task together. Identify who starts it, what information they enter and who needs the result.</p>
+        </li>
+        <li class="timeline-step reveal">
+          <span class="step-number">02</span>
+          <h3>Design</h3>
+          <p>Review the screens in task order, including what staff should see when a required detail is missing.</p>
+        </li>
+        <li class="timeline-step reveal">
+          <span class="step-number">03</span>
+          <h3>Develop</h3>
+          <p>Connect the screens, permissions and records. Test a complete example from entry through to the final output.</p>
+        </li>
+        <li class="timeline-step reveal">
+          <span class="step-number">04</span>
+          <h3>Deploy</h3>
+          <p>Plan the rollout around the devices staff use, the data they need on day one and how they will report issues.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+<!-- TECHNOLOGIES -->
   <section class="section section-alt" id="technologies">
     <div class="container">
       <div class="section-head reveal">
@@ -564,39 +559,7 @@
     </div>
   </section>
 
-  <!-- HOW WE BUILD -->
-  <section class="section" id="approach">
-    <div class="container">
-      <div class="section-head reveal">
-        <h2>How We Build</h2>
-      </div>
-
-      <ol class="timeline">
-        <li class="timeline-step reveal">
-          <span class="step-number">01</span>
-          <h3>Understand</h3>
-          <p>Understand the business workflow and requirements.</p>
-        </li>
-        <li class="timeline-step reveal">
-          <span class="step-number">02</span>
-          <h3>Design</h3>
-          <p>Design a simple and practical user experience.</p>
-        </li>
-        <li class="timeline-step reveal">
-          <span class="step-number">03</span>
-          <h3>Develop</h3>
-          <p>Build the application, backend and database systems.</p>
-        </li>
-        <li class="timeline-step reveal">
-          <span class="step-number">04</span>
-          <h3>Deploy</h3>
-          <p>Deploy and maintain the solution for real-world use.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
+<!-- ABOUT -->
   <section class="section section-alt" id="about">
     <div class="container about-inner reveal">
       <div class="section-head section-head-left">
@@ -618,7 +581,7 @@
     </div>
   </section>
 
-  <!-- FOUNDER -->
+<!-- FOUNDER -->
   <section class="section" id="founder">
     <div class="container reveal">
       <div class="section-head section-head-left">
@@ -639,25 +602,12 @@
     </div>
   </section>
 
-  <!-- CTA BAND -->
-  <section class="cta-band">
-    <div class="cta-grid" aria-hidden="true"></div>
-    <div class="container cta-inner reveal">
-      <h2>Ready to move your workflow into software?</h2>
-      <p>Tell us how your business runs today. We'll build it to your exact requirement &mdash; and if you already use one of our products, we'll customize it to fit your business instead of asking you to change how you work.</p>
-      <div class="cta-actions">
-        <a href="#contact" class="btn btn-light">Start a conversation</a>
-        <a href="{{products.ledgo-erp.websiteUrl}}" class="btn btn-ghost-light" target="_blank" rel="noopener noreferrer">Try LedGo ERP</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
+<!-- CONTACT -->
   <section class="section" id="contact">
     <div class="container">
       <div class="section-head reveal">
-        <h2>Let's Build Something Useful</h2>
-        <p>Have a business workflow that can be improved with software? Let's discuss the idea and build a practical solution.</p>
+        <h2>Tell us what your team needs</h2>
+        <p>Tell us who does the work, what they use today and where the process slows down. If a product looks close, include its name and the task you want to try.</p>
       </div>
 
       <div class="contact-grid reveal">
@@ -702,18 +652,30 @@
             <input type="tel" id="cf-phone" name="phone" autocomplete="tel" required>
             <span class="form-error" id="cf-phone-error"></span>
           </div>
+          <div class="form-field">
+            <label for="cf-topic">Product or project</label>
+            <select id="cf-topic" name="topic">
+              <option value="">General or custom project</option>
+              <option value="ledgo-erp">{{products.ledgo-erp.name}}</option>
+              <option value="gasone">{{products.gasone.name}}</option>
+              <option value="jb-one">{{products.jb-one.name}}</option>
+              <option value="jb-catalogue">{{products.jb-catalogue.name}}</option>
+              <option value="bikeshop">{{products.bikeshop.name}}</option>
+              <option value="public-shop">{{products.public-shop.name}}</option>
+              <option value="tmb-brows">{{products.tmb-brows.name}}</option>
+            </select>
+          </div>
         </div>
         <div class="form-field">
           <label for="cf-message">Description</label>
           <textarea id="cf-message" name="message" rows="5" required></textarea>
           <span class="form-error" id="cf-message-error"></span>
         </div>
-        <button type="submit" class="btn btn-primary">Send Message</button>
+        <button type="submit" class="btn btn-primary">Open email draft</button>
         <p class="form-note">Opens your email app with this filled in, ready to send to {{company.name}}.</p>
       </form>
     </div>
   </section>
-
 </main>
 
 <footer class="site-footer">

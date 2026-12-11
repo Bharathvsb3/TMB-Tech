@@ -119,7 +119,7 @@
     var target = document.getElementById(id);
     if (!target) return;
     e.preventDefault();
-    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
     target.focus({ preventScroll: true });
     target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     if (location.hash !== link.hash) history.pushState(null, "", link.hash);
@@ -696,6 +696,16 @@
     var cfEmail = document.getElementById("cf-email");
     var cfPhone = document.getElementById("cf-phone");
     var cfMessage = document.getElementById("cf-message");
+    var topic = document.getElementById("cf-topic");
+    document.querySelectorAll("[data-enquiry-product]").forEach(function (link) {
+      link.addEventListener("click", function () {
+        topic.value = link.dataset.enquiryProduct;
+        contactForm.removeAttribute("data-intent");
+      });
+    });
+    if (topic) topic.addEventListener("change", function () {
+      contactForm.removeAttribute("data-intent");
+    });
     var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     function setFieldError(input, message) {
@@ -765,7 +775,8 @@
 
       // "Request free trial" buttons set data-intent on the form (see js/settings.js)
       var intent = contactForm.getAttribute("data-intent");
-      var subject = (intent || "New enquiry") + " from " + name;
+      var productName = topic && topic.value ? topic.selectedOptions[0].textContent : "";
+      var subject = (intent || "New enquiry") + (productName ? " - " + productName : "") + " from " + name;
       var body =
         "Name: " + name + "\n" +
         "Email: " + email + "\n" +

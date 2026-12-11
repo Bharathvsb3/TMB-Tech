@@ -2,7 +2,7 @@
 // 1. ads.txt is live and carries the publisher line.
 // 2. every content page still has the AdSense script in its <head>.
 // 2b. policy guard: enough real text per ad unit (AdSense rejects or limits pages that are mostly ads). Warnings only: they never fail the run.
-// 3. a real browser (phone and desktop size) loads the home page and the Ads page, waits, and reads the status Google writes on every ad slot:
+// 3. a real browser (phone and desktop size) loads the home page and the GasOne page, waits, and reads the status Google writes on every ad slot:
 //    <ins class="adsbygoogle" data-ad-status="filled|unfilled">. "filled" = an ad was really served.
 // Output: a report in the job summary. Exit code 1 only when the setup is BROKEN (ads.txt / script missing). "No ad yet" is not a failure.
 // It writes `filled=true|false` to GITHUB_OUTPUT so the workflow can open one issue the first time ads show up.
@@ -12,7 +12,7 @@ import { appendFileSync } from 'node:fs';
 const SITE = 'https://tmbtech.in';
 const PUB = 'pub-9329737502568531';
 // Content pages only (the redirect stubs and the private client page do not carry AdSense).
-const PAGES = ['/', '/ads/', '/privacy-policy/', '/founder/', '/sharkpanda/', '/bikeshop/', '/customer-order-entry/', '/jb-catalogue/', '/jb-one/', '/ledgo-erp/', '/gasone/'];
+const PAGES = ['/', '/founder/', '/sharkpanda/', '/bikeshop/', '/customer-order-entry/', '/jb-catalogue/', '/jb-one/', '/ledgo-erp/', '/gasone/'];
 
 const lines = [];
 const say = (s) => { console.log(s); lines.push(s); };
@@ -74,7 +74,7 @@ for (const [name, ctxOpts] of [
   ['desktop', { viewport: { width: 1366, height: 900 } }],
 ]) {
   const ctx = await browser.newContext(ctxOpts);
-  for (const path of ['/', '/ads/']) {
+  for (const path of ['/', '/gasone/']) {
     const page = await ctx.newPage();
     try {
       await page.goto(SITE + path, { waitUntil: 'load', timeout: 60000 });
